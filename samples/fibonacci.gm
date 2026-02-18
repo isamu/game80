@@ -1,0 +1,10 @@
+10** Fibonacci sequence **
+20 A=0 B=1
+30 "Fibonacci:" /
+40 N=1,20 !=100 @=N+1
+50 /
+60 #=-1
+100** Print and compute next **
+110 ?=A " "
+120 C=A+B A=B B=C
+130 ]

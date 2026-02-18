@@ -1,0 +1,11 @@
+10** FizzBuzz in GAME III **
+20 I=1,30 !=100 @=I+1
+30 /
+40 #=-1
+100** FizzBuzz subroutine **
+110 F=0
+120 ;=I/3*3=I "Fizz" F=1
+130 ;=I/5*5=I "Buzz" F=1
+140 ;=F=0 ?=I
+150 " "
+160 ]
