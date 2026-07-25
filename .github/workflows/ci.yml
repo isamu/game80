@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: make
+
+      - name: Test hello
+        run: |
+          ./game samples/hello.gm > /tmp/hello_out.txt
+          echo "Hello, GAME!" > /tmp/hello_expected.txt
+          diff /tmp/hello_out.txt /tmp/hello_expected.txt
+
+      - name: Test fizzbuzz
+        run: |
+          ./game samples/fizzbuzz.gm > /tmp/fizzbuzz_out.txt
+          diff /tmp/fizzbuzz_out.txt test/golden/fizzbuzz.txt
+
+      - name: Test fibonacci
+        run: |
+          ./game samples/fibonacci.gm > /tmp/fibonacci_out.txt
+          diff /tmp/fibonacci_out.txt test/golden/fibonacci.txt
